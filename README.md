@@ -1,11 +1,15 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-  <img alt="Helmi Ashraf" src="./assets/header-dark.svg" width="100%" />
-</picture>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
+    <img src="./assets/terminal-dark.svg" width="740" alt="Helmi Ashraf — software engineer building business systems, mobile apps, and AI workflows" />
+  </picture>
 
-Building business systems, mobile apps, and AI-driven workflows from Kuala Lumpur.
+  <br />
 
-Most of my production work lives in private repositories. Outside work, I do postgraduate NLP research on noisy Malay text.
-
-Reach me at [helmiashraf1022@gmail.com](mailto:helmiashraf1022@gmail.com).
+  <p>
+    <samp>
+      <a href="mailto:helmiashraf1022@gmail.com">helmiashraf1022@gmail.com</a>
+    </samp>
+  </p>
+</div>
