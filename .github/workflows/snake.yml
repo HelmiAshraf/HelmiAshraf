@@ -1,0 +1,66 @@
+name: Generate Contribution Snake
+
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Generate light and dark contribution snake SVGs
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/github-snake.svg
+            assets/github-snake-dark.svg?palette=github-dark
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate generated snake files
+        shell: bash
+        run: |
+          test -s assets/github-snake.svg
+          test -s assets/github-snake-dark.svg
+          test "$(wc -c < assets/github-snake.svg)" -gt 5000
+          test "$(wc -c < assets/github-snake-dark.svg)" -gt 5000
+
+      - name: Refresh GitHub stats and streak cards
+        env:
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python3 -B .github/scripts/profile_cards.py
+
+      - name: Refresh README snake cache keys
+        env:
+          CACHE_KEY: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path("README.md")
+          text = path.read_text(encoding="utf-8")
+          key = os.environ["CACHE_KEY"]
+          text = re.sub(r"(assets/github-snake\.svg)(?:\?v=[^\"']+)?", rf"\1?v={key}", text)
+          text = re.sub(r"(assets/github-snake-dark\.svg)(?:\?v=[^\"']+)?", rf"\1?v={key}", text)
+          path.write_text(text, encoding="utf-8", newline="\n")
+          PY
+
+      - name: Commit refreshed activity assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/github-snake.svg assets/github-snake-dark.svg assets/github-stats-dark.svg assets/github-stats-light.svg assets/github-streak-dark.svg assets/github-streak-light.svg
+          git diff --cached --quiet || git commit -m "chore: refresh profile activity [skip ci]"
+          git push
