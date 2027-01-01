@@ -18,21 +18,21 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats-dark.svg?v=87c355a36e9c" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/github-stats-light.svg?v=d5db07135064" />
-    <img width="364" src="./assets/github-stats-dark.svg?v=87c355a36e9c" alt="GitHub rank, commits, pull requests, code reviews, issues, stars and repositories contributed to" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats-dark.svg?v=b306e4dd7990" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/github-stats-light.svg?v=92038e382cde" />
+    <img width="364" src="./assets/github-stats-dark.svg?v=b306e4dd7990" alt="GitHub rank, commits, pull requests, code reviews, issues, stars and repositories contributed to" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark.svg?v=735033ad8b6a" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/github-streak-light.svg?v=88991db2d5af" />
-    <img width="364" src="./assets/github-streak-dark.svg?v=735033ad8b6a" alt="Total GitHub contributions, current streak and longest streak" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-streak-dark.svg?v=5f6af9d7a282" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/github-streak-light.svg?v=6547f65da1a0" />
+    <img width="364" src="./assets/github-streak-dark.svg?v=5f6af9d7a282" alt="Total GitHub contributions, current streak and longest streak" />
   </picture>
 </p>
 
 <p align="center"><a href="https://github.com/HelmiAshraf#js-contribution-activity">Contribution history</a> · <a href="https://github.com/HelmiAshraf/HelmiAshraf/actions/workflows/snake.yml">Daily refresh</a></p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg?v=52916403887" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg?v=52916403887" />
-  <img alt="Snake eating my GitHub contributions" src="./assets/github-snake.svg?v=52916403887" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg?v=53104008170" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg?v=53104008170" />
+  <img alt="Snake eating my GitHub contributions" src="./assets/github-snake.svg?v=53104008170" />
 </picture>
